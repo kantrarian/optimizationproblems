@@ -2,55 +2,56 @@
 
 ## Description of constant
 
-Let $\mathbb T^2 = (\mathbb R / 2\pi\mathbb Z)^2$ and let $u \in H^2(\mathbb T^2)$ with zero mean.
-Define the frequency ratio
+Let $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$. For $u\in H^2(\mathbb T^2)$ with zero mean, define
 $$
-\delta(u) := \frac{\|\Delta u\|_{L^2(\mathbb T^2)}^2}{\|\nabla u\|_{L^2(\mathbb T^2)}^2}.
+\delta(u):=\frac{\lVert\Delta u\rVert_{L^2(\mathbb T^2)}^2}{\lVert\nabla u\rVert_{L^2(\mathbb T^2)}^2}\ge 1.
 $$
 
-The sharp Brezis–Gallouet inequality on the 2D torus takes the form
+An improved sharp Brezis–Gallouet type inequality on $\mathbb T^2$ takes the form
 $$
-\|u\|_{L^\infty(\mathbb T^2)}^2 \le \frac{1}{4\pi}\,\|\nabla u\|_{L^2(\mathbb T^2)}^2
-\Bigl[\ln\delta(u) + \ln\bigl(1+\ln\delta(u)\bigr) + L\Bigr]
+\lVert u\rVert_{L^\infty(\mathbb T^2)}^2 \le \frac{1}{4\pi}\,\lVert\nabla u\rVert_{L^2(\mathbb T^2)}^2
+\Bigl[\log\delta(u) + \log\bigl(1+\log\delta(u)\bigr) + L\Bigr],
 $$
-where the leading coefficient $\frac{1}{4\pi}$ is sharp (cannot be reduced).
+where the leading coefficient $1/(4\pi)$ is sharp.
 
-The constant $L$ is the **optimal additive remainder**: the infimum over all $L$ such that the above inequality holds for all admissible $u$ with $\delta(u) \geq 1$. Equivalently, $L$ is defined via the constrained extremal problem
+The constant $L$ is the optimal additive remainder. Equivalently,
 $$
-L = \max_{\delta \geq 1} \left[ 4\pi\Theta(\delta) - \ln\delta - \ln(1+\ln\delta) \right]
+L=\max_{\delta\ge 1}\Bigl(4\pi\Theta(\delta)-\log\delta-\log(1+\log\delta)\Bigr),
 $$
-where $\Theta(\delta) := \sup\lbrace|u(0)|^2 : \lVert\nabla u\rVert_2^2 = 1,\, \lVert\Delta u\rVert_2^2 = \delta\rbrace$.
-
-Note: $\delta(u) \geq 1$ for all zero-mean $u$ by the Poincaré inequality on $\mathbb T^2$, with equality for single-frequency modes.
-
-## Known upper bounds
-
-| Bound | Reference | Comments |
-|---|---|---|
-| $L \approx 2.15627$ | [BDZ2013] | Numerical evaluation; maximum achieved at $\delta^{\ast} \approx 3.92888$ |
+where
+$$
+\Theta(\delta):=\sup\Bigl\lbrace|u(0)|^2:\ u\in H^2(\mathbb T^2),\ \int_{\mathbb T^2}u=0,\
+\lVert\nabla u\rVert_2^2=1,\ \lVert\Delta u\rVert_2^2=\delta\Bigr\rbrace.
+$$
 
 ## Known lower bounds
 
 | Bound | Reference | Comments |
 |---|---|---|
-| $L > \frac{\beta + \pi}{\pi} \approx 1.82283$ | [BDZ2013] | Rigorous; asymptotic expansion as $\delta \to \infty$ shows $L$ exceeds this limiting value |
+| $L > \frac{\beta+\pi}{\pi}\approx 1.82283$ | [BDZ2013] | Rigorous; from asymptotic expansion as $\delta\to\infty$ |
 
-Here $\beta = \pi(2\gamma + 2\log 2 + 3\log\pi - 4\log\Gamma(1/4))$ where $\gamma$ is the Euler–Mascheroni constant.
+Here
+$$
+\beta=\pi\bigl(2\gamma+2\log 2+3\log\pi-4\log\Gamma(\tfrac14)\bigr),
+$$
+where $\gamma$ is the Euler–Mascheroni constant.
+
+## Numerical estimate
+
+| Estimate | Reference | Comments |
+|---|---|---|
+| $L\approx 2.15627$ | [BDZ2013] | Numerical; maximizer near $\delta^{\ast}\approx 3.92888$ |
 
 ## Additional comments
 
-- The leading coefficient $\frac{1}{4\pi}$ in front of the logarithmic terms is completely determined; the remaining optimization is entirely in the additive constant $L$.
-- The simpler "one-log" Brezis–Gallouet inequality $\|u\|_\infty^2 \le C\|\nabla u\|_2^2(\ln\delta + K)$ has infimum $C = \frac{1}{4\pi}$, but this infimum is **not attained** with any finite $K$—the log-log correction is necessary.
-- The constant $L$ is expressed in terms of lattice sums over $\mathbb{Z}^2$ and does not have a known closed form.
-- The maximum in the variational definition is unique and achieved at finite $\delta^{\ast}$; the corresponding conditional extremal $u_{\mu(\delta^{\ast})}(x)$ is an exact extremal function.
-- Applications include sharp attractor dimension bounds for 2D Navier–Stokes equations on the torus.
+- The log–log term is necessary: a bound of the form $\lVert u\rVert_\infty^2 \le \frac{1}{4\pi}\lVert\nabla u\rVert_2^2(\log\delta + K)$ cannot hold uniformly with finite $K$, due to the $\log\log\delta$ term in the asymptotics of $\Theta(\delta)$.
+- $L$ can be written in terms of lattice sums over $\mathbb Z^2$; no closed form is known.
+- Applications include best known upper bounds for attractor dimension of 2D Navier–Stokes on the torus.
 
 ## References
 
 - [BG1980] Brezis, H.; Gallouet, T. *Nonlinear Schrödinger evolution equations.* Nonlinear Anal. 4 (1980), 677–681.
 - [BDZ2013] Bartuccelli, M. V.; Deane, J. H. B.; Zelik, S. *Asymptotic expansions and extremals for the critical Sobolev and Gagliardo–Nirenberg inequalities on a torus.* Proc. Roy. Soc. Edinburgh Sect. A 143 (2013), 445–482. [arXiv:1012.2061](https://arxiv.org/abs/1012.2061)
-
-For related results in Hölder space settings, see:
 - [MSW2010] Morii, K.; Sato, T.; Wadade, H. *Brézis–Gallouët–Wainger type inequality with a double logarithmic term in the Hölder space: Its sharp constants and extremal functions.* Nonlinear Anal. 73 (2010), 1747–1766.
 
 ## Contribution notes
